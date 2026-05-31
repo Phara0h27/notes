@@ -4,7 +4,15 @@ from selenium.webdriver.common.keys import Keys
 from selenium.common.exceptions import WebDriverException
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 import time
+import os
 MAX_WAIT=10
+class NewVisitorTest(StaticLiveServerTestCase):
+
+    def setUp(self):
+        self.browser = webdriver.Chrome()
+        staging_server = os.environ.get('REAL_SERVER')
+        if staging_server:
+            self.live_server_url = 'http://' + staging_server
 class NewVisitorTest(StaticLiveServerTestCase):
     def test_layout_and_styling(self):
      self.browser.set_window_size(1024, 768)
