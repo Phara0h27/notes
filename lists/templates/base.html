@@ -1,19 +1,28 @@
 <!DOCTYPE html>
 <html>
-<head>
-    <title>To-Do lists</title>
-</head>
-<body>
-    <div class="container">
-        {% block header_text %}{% endblock %}
+    <head>
+        <title>To-Do lists</title>
+        <link href="/static/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    </head>
 
-        <form method="POST" action="{% block form_action %}{% endblock %}">
-            <input name="item_text" id="id_new_item" placeholder="Enter a to-do item" />
-            {% csrf_token %}
-        </form>
+    <body>
+        <div class="container">
 
-        {% block table %}
-        {% endblock %}
-    </div>
-</body>
+            <div class="jumbotron text-center">
+                <h1>{% block header_text %}{% endblock %}</h1>
+
+                <form method="POST" action="{% block form_action %}{% endblock %}">
+                    <input name="item_text"
+                           id="id_new_item"
+                           class="form-control input-lg"
+                           placeholder="Enter a to-do item" />
+                    {% csrf_token %}
+                </form>
+            </div>
+
+            {% block table %}
+            {% endblock %}
+
+        </div>
+    </body>
 </html>
